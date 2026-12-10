@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A numerical semigroup is a cofinite additive submonoid of $\\mathbb N_0$. The displayed generators of $S_1$ are positive and form its minimal generating set, with $n_1$ the multiplicity.",
+      "id": "numerical-semigroup",
+      "lean_fragment": "  ∀ (ι : Type u) [Fintype ι] (g : ι → ℕ) (first : ι) (p q : ℕ) (a : ι → ℕ),\n    (∀ i, 0 < g i) →\n    (∀ i, g first ≤ g i) →\n    (∀ i c, ArslanInceTarget.value g c = g i → c = ArslanInceTarget.pure i 1) →\n    (∃ N, ∀ x ≥ N, x ∈ ArslanInceTarget.generated g) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a numerical semigroup $T=\\langle m_1,\\ldots,m_r\\rangle$ with $m_1<\\cdots<m_r$ its minimal generators, its Apéry set is $\\operatorname{Ap}(T)=\\{x\\in T:x-m_1\\notin T\\}$.",
+      "id": "apery-set",
+      "lean_fragment": "def ArslanInceTarget.generated {ι : Type*} (g : ι → ℕ) : AddSubmonoid ℕ :=\n  AddSubmonoid.closure (Set.range g)\n\ndef ArslanInceTarget.apery (S : AddSubmonoid ℕ) (m : ℕ) : Set ℕ :=\n  {x | x ∈ S ∧ ¬ ∃ y ∈ S, x = m + y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order of $x\\in T$ is the maximum coefficient sum over its representations in the minimal generators. For $j\\ge2$, define $\\gamma_j$ as the largest $h\\in\\mathbb N_0$ for which $hm_j\\in\\operatorname{Ap}(T)$, the order of $hm_j$ is $h$, and exactly one coefficient vector represents $hm_j$ with that order.",
+      "id": "admissible-exponents",
+      "lean_fragment": "def ArslanInceTarget.Admissible {ι : Type*} [Fintype ι] (g : ι → ℕ)\n    (first i : ι) (h : ℕ) : Prop :=\n  h * g i ∈ ArslanInceTarget.apery (ArslanInceTarget.generated g) (g first) ∧\n    ∀ c : ι → ℕ, ArslanInceTarget.value g c = h * g i →\n      h ≤ ArslanInceTarget.weight c → c = ArslanInceTarget.pure i h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Apéry set is $\\gamma$-rectangular if\n$$\n\\operatorname{Ap}(T)=\\left\\{\\sum_{j=2}^{r} b_jm_j : b_j\\in\\mathbb N_0,\\ 0\\le b_j\\le\\gamma_j\\right\\}.\n$$",
+      "id": "gamma-rectangularity",
+      "lean_fragment": "def ArslanInceTarget.gammaBox {ι : Type*} [Fintype ι] (g : ι → ℕ)\n    (first : ι) (bounds : ι → ℕ) : Set ℕ :=\n  {x | ∃ c : ι → ℕ, c first = 0 ∧ (∀ i, c i ≤ bounds i) ∧ ArslanInceTarget.value g c = x}\n\ndef ArslanInceTarget.GammaRectangular {ι : Type*} [Fintype ι] (g : ι → ℕ)\n    (first : ι) : Prop :=\n  ∃ bounds : ι → ℕ,\n    (∀ i, IsGreatest {h | ArslanInceTarget.Admissible g first i h} (bounds i)) ∧\n      ArslanInceTarget.apery (ArslanInceTarget.generated g) (g first) =\n        ArslanInceTarget.gammaBox g first bounds",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_1=\\langle n_1,\\ldots,n_\\ell\\rangle$ be a numerical semigroup with a $\\gamma$-rectangular Apéry set, and let $S_2=\\mathbb N_0=\\langle 1\\rangle$. Take $p,q>0$ and $a_1,\\ldots,a_\\ell\\in\\mathbb N_0$ with\n$$\np=\\sum_{i=1}^{\\ell} a_i n_i,\\qquad q\\le\\sum_{i=1}^{\\ell}a_i,\\qquad \\gcd(p,q)=1.\n$$\nAssume $p\\ne1$, $q\\notin\\{n_1,\\ldots,n_\\ell\\}$ and $p\\notin\\{qn_1,\\ldots,qn_\\ell\\}$.",
+      "id": "nice-gluing",
+      "lean_fragment": "    0 < p → 0 < q → Nat.Coprime p q →\n    p ≠ 1 → q ∉ Set.range g → (∀ i, p ≠ q * g i) →\n    ArslanInceTarget.value g a = p → q ≤ ArslanInceTarget.weight a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the nice gluing $S=\\langle qn_1,\\ldots,qn_\\ell,p\\rangle$ always have a $\\gamma$-rectangular Apéry set, computed using the minimal generators of $S$?",
+      "id": "preservation",
+      "lean_fragment": "    ArslanInceTarget.GammaRectangular g first →\n      if q = 1 then ArslanInceTarget.GammaRectangular g first\n      else ArslanInceTarget.GammaRectangular (ArslanInceTarget.glued g p q) (.inl first)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-11a1e0d4d14a4f852fc7031b678365f5bdb04403",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states preservation for finite minimal generator families and encodes unique longest representations by comparison of coefficient vectors.",
+      "credit": "Feza Arslan and Özgür İnce pose Question 2.7 and prove the two-generator case in Theorem 2.9. The fixed TrureTuring equivalence supplies the implication from the base to the gluing.",
+      "motivation": "The authors ask whether nice gluing with the nonnegative integers preserves gamma-rectangularity when the gluing element may lie in the base Apéry set.",
+      "statement": "For a numerical semigroup $T=\\langle m_1,\\ldots,m_r\\rangle$ with $m_1<\\cdots<m_r$ its minimal generators, its Apéry set is $\\operatorname{Ap}(T)=\\{x\\in T:x-m_1\\notin T\\}$. The order of $x\\in T$ is the maximum coefficient sum over its representations in the minimal generators. For $j\\ge2$, define $\\gamma_j$ as the largest $h\\in\\mathbb N_0$ for which $hm_j\\in\\operatorname{Ap}(T)$, the order of $hm_j$ is $h$, and exactly one coefficient vector represents $hm_j$ with that order. The Apéry set is $\\gamma$-rectangular if\n$$\n\\operatorname{Ap}(T)=\\left\\{\\sum_{j=2}^{r} b_jm_j : b_j\\in\\mathbb N_0,\\ 0\\le b_j\\le\\gamma_j\\right\\}.\n$$\n\nLet $S_1=\\langle n_1,\\ldots,n_\\ell\\rangle$ be a numerical semigroup with a $\\gamma$-rectangular Apéry set, and let $S_2=\\mathbb N_0=\\langle 1\\rangle$. Take $p,q>0$ and $a_1,\\ldots,a_\\ell\\in\\mathbb N_0$ with\n$$\np=\\sum_{i=1}^{\\ell} a_i n_i,\\qquad q\\le\\sum_{i=1}^{\\ell}a_i,\\qquad \\gcd(p,q)=1.\n$$\nAssume $p\\ne1$, $q\\notin\\{n_1,\\ldots,n_\\ell\\}$ and $p\\notin\\{qn_1,\\ldots,qn_\\ell\\}$. Does the nice gluing $S=\\langle qn_1,\\ldots,qn_\\ell,p\\rangle$ always have a $\\gamma$-rectangular Apéry set, computed using the minimal generators of $S$?",
+      "title": "Arslan–İnce Question 2.7 on γ-rectangular Apéry sets under nice gluing"
+    },
+    "zh": {
+      "contribution": "冻结目标量化所有有限最小生成族，并用系数向量的长度比较刻画达到最大长度的表示的唯一性，给出所问的保持性。",
+      "credit": "Feza Arslan 与 Özgür İnce 提出问题 2.7，并在定理 2.9 证明二生成元情形。固定的 TrureTuring 等价定理从原半群推到粘合半群的方向对应此题。",
+      "motivation": "论文的问题 2.7 询问，当粘合元素允许落在原 Apéry 集中时，与非负整数半群作良好粘合是否仍保持 γ-矩形性。",
+      "statement": "设数值半群 $T=\\langle m_1,\\ldots,m_r\\rangle$ 的最小生成元为 $m_1<\\cdots<m_r$。它的 Apéry 集为 $\\operatorname{Ap}(T)=\\{x\\in T:x-m_1\\notin T\\}$。对 $x\\in T$，其阶是在所有用最小生成元表示 $x$ 的方式中，系数总和的最大值。对 $j\\ge2$，令 $\\gamma_j$ 为满足下列条件的最大非负整数 $h$：$hm_j\\in\\operatorname{Ap}(T)$，$hm_j$ 的阶为 $h$，且恰有一个系数向量给出达到该阶的表示。若\n$$\n\\operatorname{Ap}(T)=\\left\\{\\sum_{j=2}^{r} b_jm_j : b_j\\in\\mathbb N_0,\\ 0\\le b_j\\le\\gamma_j\\right\\},\n$$\n则称该 Apéry 集为 $\\gamma$-矩形。\n\n设 $S_1=\\langle n_1,\\ldots,n_\\ell\\rangle$ 是 Apéry 集为 $\\gamma$-矩形的数值半群，且 $S_2=\\mathbb N_0=\\langle1\\rangle$。取正整数 $p,q$ 和非负整数 $a_1,\\ldots,a_\\ell$，满足\n$$\np=\\sum_{i=1}^{\\ell} a_i n_i,\\qquad q\\le\\sum_{i=1}^{\\ell}a_i,\\qquad \\gcd(p,q)=1.\n$$\n另假设 $p\\ne1$、$q\\notin\\{n_1,\\ldots,n_\\ell\\}$ 且 $p\\notin\\{qn_1,\\ldots,qn_\\ell\\}$。这样得到的良好粘合 $S=\\langle qn_1,\\ldots,qn_\\ell,p\\rangle$，按 $S$ 的最小生成元计算，Apéry 集是否总为 $\\gamma$-矩形？",
+      "title": "Arslan–İnce 问题 2.7：良好粘合下 Apéry 集的 γ-矩形性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092430-A2F5-ArslanInceNiceGluingGammaRectangularity",
+  "review_scope": {
+    "boundary_cases": "At q equal to 1, p is already in the base monoid and the minimum generator family is the original one. For q greater than 1 the scaled first generator is strictly smaller than p. Zero has the unique zero representation.",
+    "correspondence": {
+      "conclusion": "Gamma-rectangularity of the base Apéry set implies gamma-rectangularity for the glued semigroup computed in its minimal generator family.",
+      "correspondence": "Finite indexed generator families can be sorted increasingly to give the lists in the source. The existential coefficient witness in the nice gluing definition is supplied to the target’s universal implication.",
+      "definitions": "Cofinite additive closure gives the numerical semigroup. The least generator defines the Apéry set, and the length comparison encodes unique maximal representations and the greatest exponents used in the box.",
+      "hypotheses": "The base family is positive, minimal and cofinite with its least generator distinguished. Coprimality, the three exclusions and a coefficient witness of length at least q give a nice gluing with the nonnegative integers.",
+      "reviewer": "site-review-BnZ5-cZPZ248aYPZV3oX32DcutQHJu0nHGzFygGeOxo",
+      "scope": "The target covers Question 2.7 in arbitrary finite embedding dimension and includes the identity case when q equals 1. Theorem 2.9 provides the two-generator case in the manuscript.",
+      "source_statement": "Arslan and İnce, accepted manuscript arXiv:2611.40032v1, §2, Question 2.7 on page 4, with Definitions 2.1 and 2.2 on page 2 and Remark 2.5 on pages 3 and 4."
+    },
+    "dependencies": "The source correspondence uses Definitions 2.1 and 2.2 and Remark 2.5, with Mathlib finite sums and additive closure in the frozen target. The TrureTuring theorem is a separate proof reference.",
+    "domains": "All semigroup elements and representation coefficients are nonnegative integers. The generators and the gluing parameters p and q are positive integers, and the index family is finite and inhabited.",
+    "nonvacuity": "The manuscript’s Example 2.8 has base generated by 4 and 5, with p equal to 15 lying in its Apéry set and q equal to 2, and explicitly gives the glued semigroup generated by 8, 10 and 15.",
+    "preparer": "site-publication-11a1e0d4d14a4f852fc7031b678365f5bdb04403",
+    "reviewer": "site-review-BnZ5-cZPZ248aYPZV3oX32DcutQHJu0nHGzFygGeOxo",
+    "source_sha256": "26320ea59894a117864c6a309e85276b52185b5bd3a076f407d939d1e4d14b6b",
+    "target_digest": "b99321d0f7c3cdfd1977a6e6c394a9dc90dbae454b6803f9acfbffdf5cc3cb6e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feza Arslan",
+      "Özgür İnce"
+    ],
+    "locator": "arXiv:2611.40032v1, §2, Question 2.7, printed and PDF p. 4. Definitions 2.1 and 2.2 are on p. 2, and the two-generator case is Theorem 2.9 on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Arslan and İnce pose Question 2.7 and prove the two-generator case as Theorem 2.9. The cited TrureTuring theorem proves preservation and reflection for arbitrary finite minimal generator families in the gluing with the nonnegative integers. Its preservation implication answers the question.",
+    "revision": "11a1e0d4d14a4f852fc7031b678365f5bdb04403",
+    "sha256": "26320ea59894a117864c6a309e85276b52185b5bd3a076f407d939d1e4d14b6b"
+  },
+  "source_digest": "26320ea59894a117864c6a309e85276b52185b5bd3a076f407d939d1e4d14b6b",
+  "sources": {
+    "README.md": {
+      "sha256": "26320ea59894a117864c6a309e85276b52185b5bd3a076f407d939d1e4d14b6b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Set\n\nuniverse u\n\ndef ArslanInceTarget.weight {ι : Type*} [Fintype ι] (c : ι → ℕ) : ℕ :=\n  ∑ i, c i\n\ndef ArslanInceTarget.value {ι : Type*} [Fintype ι] (g c : ι → ℕ) : ℕ :=\n  ∑ i, c i * g i\n\nnoncomputable def ArslanInceTarget.pure {ι : Type*} (i : ι) (h : ℕ) : ι → ℕ := by\n  classical\n  exact fun j ↦ if j = i then h else 0\n\ndef ArslanInceTarget.generated {ι : Type*} (g : ι → ℕ) : AddSubmonoid ℕ :=\n  AddSubmonoid.closure (Set.range g)\n\ndef ArslanInceTarget.apery (S : AddSubmonoid ℕ) (m : ℕ) : Set ℕ :=\n  {x | x ∈ S ∧ ¬ ∃ y ∈ S, x = m + y}\n\n/-- Admissible exponents give Apéry elements whose unique longest representation is pure. -/\ndef ArslanInceTarget.Admissible {ι : Type*} [Fintype ι] (g : ι → ℕ)\n    (first i : ι) (h : ℕ) : Prop :=\n  h * g i ∈ ArslanInceTarget.apery (ArslanInceTarget.generated g) (g first) ∧\n    ∀ c : ι → ℕ, ArslanInceTarget.value g c = h * g i →\n      h ≤ ArslanInceTarget.weight c → c = ArslanInceTarget.pure i h\n\ndef ArslanInceTarget.gammaBox {ι : Type*} [Fintype ι] (g : ι → ℕ)\n    (first : ι) (bounds : ι → ℕ) : Set ℕ :=\n  {x | ∃ c : ι → ℕ, c first = 0 ∧ (∀ i, c i ≤ bounds i) ∧ ArslanInceTarget.value g c = x}\n\ndef ArslanInceTarget.GammaRectangular {ι : Type*} [Fintype ι] (g : ι → ℕ)\n    (first : ι) : Prop :=\n  ∃ bounds : ι → ℕ,\n    (∀ i, IsGreatest {h | ArslanInceTarget.Admissible g first i h} (bounds i)) ∧\n      ArslanInceTarget.apery (ArslanInceTarget.generated g) (g first) =\n        ArslanInceTarget.gammaBox g first bounds\n\ndef ArslanInceTarget.glued {ι : Type*} (g : ι → ℕ) (p q : ℕ) : ι ⊕ Unit → ℕ :=\n  Sum.elim (fun i ↦ q * g i) (fun _ ↦ p)\n\n/-- Arslan and İnce, Question 2.7. For q = 1, adjoining p leaves the same monoid. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ι : Type u) [Fintype ι] (g : ι → ℕ) (first : ι) (p q : ℕ) (a : ι → ℕ),\n    (∀ i, 0 < g i) →\n    (∀ i, g first ≤ g i) →\n    (∀ i c, ArslanInceTarget.value g c = g i → c = ArslanInceTarget.pure i 1) →\n    (∃ N, ∀ x ≥ N, x ∈ ArslanInceTarget.generated g) →\n    0 < p → 0 < q → Nat.Coprime p q →\n    p ≠ 1 → q ∉ Set.range g → (∀ i, p ≠ q * g i) →\n    ArslanInceTarget.value g a = p → q ≤ ArslanInceTarget.weight a →\n    ArslanInceTarget.GammaRectangular g first →\n      if q = 1 then ArslanInceTarget.GammaRectangular g first\n      else ArslanInceTarget.GammaRectangular (ArslanInceTarget.glued g p q) (.inl first)\n",
+    "state": "preparing",
+    "target_digest": "b99321d0f7c3cdfd1977a6e6c394a9dc90dbae454b6803f9acfbffdf5cc3cb6e"
+  },
+  "target_id": "proposition"
+}
