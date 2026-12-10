@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092430-A2F5-ArslanInceNiceGluingGammaRectangularity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a numerical semigroup $T=\\langle m_1,\\ldots,m_r\\rangle$ with $m_1<\\cdots<m_r$ its minimal generators, its Apéry set is $\\operatorname{Ap}(T)=\\{x\\in T:x-m_1\\notin T\\}$. The order of $x\\in T$ is the maximum coefficient sum over its representations in the minimal generators. For $j\\ge2$, define $\\gamma_j$ as the largest $h\\in\\mathbb N_0$ for which $hm_j\\in\\operatorname{Ap}(T)$, the order of $hm_j$ is $h$, and exactly one coefficient vector represents $hm_j$ with that order. The Apéry set is $\\gamma$-rectangular if\n$$\n\\operatorname{Ap}(T)=\\left\\{\\sum_{j=2}^{r} b_jm_j : b_j\\in\\mathbb N_0,\\ 0\\le b_j\\le\\gamma_j\\right\\}.\n$$\n\nLet $S_1=\\langle n_1,\\ldots,n_\\ell\\rangle$ be a numerical semigroup with a $\\gamma$-rectangular Apéry set, and let $S_2=\\mathbb N_0=\\langle 1\\rangle$. Take $p,q>0$ and $a_1,\\ldots,a_\\ell\\in\\mathbb N_0$ with\n$$\np=\\sum_{i=1}^{\\ell} a_i n_i,\\qquad q\\le\\sum_{i=1}^{\\ell}a_i,\\qquad \\gcd(p,q)=1.\n$$\nAssume $p\\ne1$, $q\\notin\\{n_1,\\ldots,n_\\ell\\}$ and $p\\notin\\{qn_1,\\ldots,qn_\\ell\\}$. Does the nice gluing $S=\\langle qn_1,\\ldots,qn_\\ell,p\\rangle$ always have a $\\gamma$-rectangular Apéry set, computed using the minimal generators of $S$?",
+          "title": "Arslan–İnce Question 2.7 on γ-rectangular Apéry sets under nice gluing",
+          "value": "The question asks whether the base restriction on the gluing element in Theorem 2.6 can be lifted for γ-rectangularity. It tests whether the unique maximal representations that define the box persist under gluing."
+        },
+        "zh": {
+          "statement": "设数值半群 $T=\\langle m_1,\\ldots,m_r\\rangle$ 的最小生成元为 $m_1<\\cdots<m_r$。它的 Apéry 集为 $\\operatorname{Ap}(T)=\\{x\\in T:x-m_1\\notin T\\}$。对 $x\\in T$，其阶是在所有用最小生成元表示 $x$ 的方式中，系数总和的最大值。对 $j\\ge2$，令 $\\gamma_j$ 为满足下列条件的最大非负整数 $h$：$hm_j\\in\\operatorname{Ap}(T)$，$hm_j$ 的阶为 $h$，且恰有一个系数向量给出达到该阶的表示。若\n$$\n\\operatorname{Ap}(T)=\\left\\{\\sum_{j=2}^{r} b_jm_j : b_j\\in\\mathbb N_0,\\ 0\\le b_j\\le\\gamma_j\\right\\},\n$$\n则称该 Apéry 集为 $\\gamma$-矩形。\n\n设 $S_1=\\langle n_1,\\ldots,n_\\ell\\rangle$ 是 Apéry 集为 $\\gamma$-矩形的数值半群，且 $S_2=\\mathbb N_0=\\langle1\\rangle$。取正整数 $p,q$ 和非负整数 $a_1,\\ldots,a_\\ell$，满足\n$$\np=\\sum_{i=1}^{\\ell} a_i n_i,\\qquad q\\le\\sum_{i=1}^{\\ell}a_i,\\qquad \\gcd(p,q)=1.\n$$\n另假设 $p\\ne1$、$q\\notin\\{n_1,\\ldots,n_\\ell\\}$ 且 $p\\notin\\{qn_1,\\ldots,qn_\\ell\\}$。这样得到的良好粘合 $S=\\langle qn_1,\\ldots,qn_\\ell,p\\rangle$，按 $S$ 的最小生成元计算，Apéry 集是否总为 $\\gamma$-矩形？",
+          "title": "Arslan–İnce 问题 2.7：良好粘合下 Apéry 集的 γ-矩形性",
+          "value": "本题考察对 γ-矩形性而言，能否去掉定理 2.6 对粘合元素在原半群中的限制。关键在于粘合后是否仍有定义矩形盒所需的唯一极长表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Feza Arslan",
+          "Özgür İnce"
+        ],
+        "locator": "arXiv:2611.40032v1, §2, Question 2.7, printed and PDF p. 4. Definitions 2.1 and 2.2 are on p. 2, and the two-generator case is Theorem 2.9 on p. 5.",
+        "path": "README.md",
+        "prior_credit": "Arslan and İnce pose Question 2.7 and prove the two-generator case as Theorem 2.9. The cited TrureTuring theorem proves preservation and reflection for arbitrary finite minimal generator families in the gluing with the nonnegative integers. Its preservation implication answers the question.",
+        "revision": "11a1e0d4d14a4f852fc7031b678365f5bdb04403",
+        "sha256": "26320ea59894a117864c6a309e85276b52185b5bd3a076f407d939d1e4d14b6b"
+      },
+      "state": "preparing",
+      "target_digest": "b99321d0f7c3cdfd1977a6e6c394a9dc90dbae454b6803f9acfbffdf5cc3cb6e"
+    }
+  }
 }
