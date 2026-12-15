@@ -69,14 +69,20 @@ theorem wishpool_solution : wishpool_target_prop := by
   · rw [if_pos hone]
     exact hbase
   · rw [if_neg hone]
-    let F : ArslanInce.GeneratorFamily := ⟨ι, finite, g, first, ⟨hpos, hleast, hmin, hcofinite⟩⟩
+    let F : ArslanInce.GeneratorFamily.{u} :=
+      ⟨ι, finite, g, first, ⟨hpos, hleast, hmin, hcofinite⟩⟩
     let w : ArslanInce.Nice F.gens p q := ⟨a, ha, hlength, hcop, hq⟩
-    let S := ArslanInce.gluingFamily F w
     have hOld : F.gammaRectangular := (gammaRectangular_iff_box F).mp hbase
-    have hUpstream := (ArslanInce.question_2_7 F p q w).mpr hOld
-    change ArslanInce.apery (ArslanInce.generated (ArslanInce.glued F.gens p q))
-      S.multiplicity = S.gammaBox at hUpstream
-    have hBox : ArslanInce.apery (ArslanInce.generated S.gens) S.multiplicity = S.gammaBox := by
-      simpa only [S, ArslanInce.gluingFamily, dif_neg hone] using hUpstream
-    have hGlued := (gammaRectangular_iff_box S).mpr hBox
-    simpa only [S, ArslanInce.gluingFamily, dif_neg hone] using hGlued
+    have hGenerated :
+        ArslanInce.generated (ArslanInce.gluingFamily F w).gens =
+          ArslanInce.generated (ArslanInce.glued F.gens p q) := by
+      rw [ArslanInce.gluingFamily, dite_eq_right hone] <;> rfl
+    have hUpstream :
+        ArslanInce.apery (ArslanInce.generated (ArslanInce.glued F.gens p q))
+          (ArslanInce.gluingFamily F w).multiplicity =
+            (ArslanInce.gluingFamily F w).gammaBox :=
+      (ArslanInce.question_2_7 F p q w).mpr hOld
+    rw [← hGenerated] at hUpstream
+    have hGlued := (gammaRectangular_iff_box (ArslanInce.gluingFamily F w)).mpr hUpstream
+    rw [ArslanInce.gluingFamily, dite_eq_right hone] at hGlued
+    exact hGlued
