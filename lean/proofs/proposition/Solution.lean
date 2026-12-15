@@ -62,7 +62,7 @@ private theorem gammaRectangular_iff_box (F : ArslanInce.GeneratorFamily.{u}) :
     simpa only [hb_eq] using he
   · exact fun he ↦ ⟨bounds, hbounds, he⟩
 
-theorem wishpool_solution : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop.{u} := by
   intro ι finite g first p q a hpos hleast hmin hcofinite _hp hq hcop
     _hp_ne _hq_not_gen _hdisjoint ha hlength hbase
   by_cases hone : q = 1
